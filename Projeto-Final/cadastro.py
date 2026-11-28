@@ -92,5 +92,12 @@ telefone = StringVar(janela)
 txttelefone = Entry(janela, textvariable=telefone, width=33)
 txttelefone.grid(row=7, column=0, stick="w", columnspan=2, padx=(10, 5), ipady=4)
 
+lblalergias = Label(janela, bg='#C140DB', text='Alergias ou observações importantes:')
+lblalergias.grid(row=8, column=0, stick="nsw", padx=(10, 5), pady=(10, 5))
+alergias = StringVar(janela)
+txtalergias = Text(janela, width=33, height=4, wrap=WORD, font=("Times New Roman", 10))
+txtalergias.grid(row=9, column=0, stick="ew", columnspan=2, padx=(10, 10), ipady=4)
+
+
 janela.mainloop()
 
