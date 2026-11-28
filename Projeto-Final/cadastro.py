@@ -1,22 +1,112 @@
 from tkinter import *
 from tkinter import messagebox, simpledialog
 from tkcalendar import DateEntry
+from paciente import Paciente 
+from paciente_dao import PacienteDAO
 
-
+new = True
+paciente1 = Paciente() #esse é o meu objeto paciente, que vai receber os dados do paciente que eu quero salvar no banco de dados.
+pacientedao = PacienteDAO() #esse é o meu objeto paciente dao, que vai fazer a comunicação com o banco de dados. Ele vai encapsular as operações e interações com o banco de dados, os comandos sql ficam isolados, uma camada intermediária entre a aplicação e o banco de dados.
 
 #funções do sistema
 
+def habilitar():
+    txtnomecompleto.config(state='normal')
+    txtdatanascimento.config(state='normal')
+    txtcpf.config(state='normal')
+    cboconveniomedico.config(state='normal')
+    txttelefone.config(state='normal')
+    txtalergias.config(state='normal')
+
+def desabilitar():
+    txtnomecompleto.config(state='disabled')
+    txtdatanascimento.config(state='disabled')
+    txtcpf.config(state='disabled')
+    cboconveniomedico.config(state='disabled')
+    txttelefone.config(state='disabled')
+    txtalergias.config(state='disabled')
+
 def limpa():
-    pass    
+    global new 
+    id_paciente.set("")
+    nomecompleto.set("")
+    cpf.set("")
+    telefone.set("")
+    conveniomedico.set("Particular")
+    txtalergias.delete("1.0", END)
+    new = True  
 
 def cancelar():
-    pass
+    limpa()
+    desabilitar()
+    global new 
+    new = True
 
 def salvar():
-    pass
+    if id_paciente.get() == "":
+        messagebox.showinfo("Atenção!", "Por favor, insira o ID do paciente, o campo é obrigatório.")
+        txtid_paciente.focus()
+    elif nomecompleto.get() == "":
+        messagebox.showinfo("Atenção!", "Por favor, insira o nome completo do paciente, o campo é obrigatório.")
+        txtnomecompleto.focus()
+    elif cpf.get() == "":
+        messagebox.showinfo("Atenção!", "Por favor, insira o CPF do paciente, o campo é obrigatório.")
+        txtcpf.focus()
+    elif conveniomedico.get() == "":
+        messagebox.showinfo("Atenção!", "Por favor, insira o convênio médico do paciente, o campo é obrigatório.")
+        cboconveniomedico.focus()
+    elif telefone.get() == "":
+        messagebox.showinfo("Atenção!", "Por favor, insira o telefone do paciente, o campo é obrigatório.")
+        txttelefone.focus()
+    elif txtalergias.get("1.0", END).strip() == "":
+        messagebox.showinfo("Atenção!", "Por favor, insira as alergias ou observações importantes do paciente, o campo é obrigatório.")
+        txtalergias.focus()
+    else: #os comandos que serão dados no banco de dados 
+        paciente1.set_id(id_paciente.get())
+        paciente1.set_nomecompleto(nomecompleto.get())
+        paciente1.set_datanascimento(txtdatanascimento.get_date())
+        paciente1.set_cpf(cpf.get())
+        paciente1.set_conveniomedico(conveniomedico.get())
+        paciente1.set_telefone(telefone.get())
+        paciente1.set_alergias(txtalergias.get("1.0", END).strip())
 
+        if new:
+            if pacientedao.incluir_paciente(paciente1):
+                messagebox.showinfo("Sucesso!", "Paciente incluído com sucesso!")
+                limpa()
+                desabilitar()
+            else:
+                messagebox.showerror("Erro!", "Erro ao incluir paciente. Verifique se o ID já existe.")
+        else:
+            if pacientedao.atualizar_paciente(paciente1):
+                messagebox.showinfo("Sucesso!", "Paciente atualizado com sucesso!")
+                limpa()
+                desabilitar()
+                new = True
+            else:
+                messagebox.showerror("Erro!", "Erro ao atualizar paciente. Verifique se o ID existe.")
+    
 def buscar():
-    pass    
+    global new 
+    if id_paciente.get() == "":
+        messagebox.showerror("Atenção!", "Por favor, insira o ID do paciente para buscar.")
+        txtid_paciente.focus()
+    else:
+        resultado = pacientedao.consultar_paciente(id_paciente.get())
+        if resultado:
+            nomecompleto.set(resultado.get_nomecompleto())
+            txtdatanascimento.set_date(resultado.get_datanascimento())
+            cpf.set(resultado.get_cpf())
+            conveniomedico.set(resultado.get_conveniomedico())
+            telefone.set(resultado.get_telefone())
+            txtalergias.delete("1.0", END)
+            txtalergias.insert(END, resultado.get_alergias())
+            habilitar()
+            new = False
+            btnbuscar.config(state='disabled')
+        else:
+            messagebox.showinfo("Atenção!", f"Nenhum paciente encontrado com o ID {id_paciente.get()}.")
+            txtid_paciente.focus()
 
 # janela principal, o Tk() é o conswtrutor da janela, o title() é o título da janela, o configure() é a cor de fundo da janela. 
 janela = Tk()
@@ -39,9 +129,9 @@ janela.geometry(f"{largura}x{altura}+{posicaox}+{posicaoy}")
 
 lblid = Label(janela, bg='#C140DB', text="ID do usuário:")
 lblid.grid(row=0, column=0, stick="nsw", padx=(10, 5), pady=(10, 5))
-id_usuario = StringVar(janela)
-txtid_usuario = Entry(janela, textvariable=id_usuario, width=22)
-txtid_usuario.grid(row=1, column=0, stick="nsw", padx=(10, 5))
+id_paciente = StringVar(janela)
+txtid_paciente = Entry(janela, textvariable=id_paciente, width=22)
+txtid_paciente.grid(row=1, column=0, stick="nsw", padx=(10, 5))
 
 #Vou criar um botão para buscar o respecitivo id, vou criar ele ao lado de onde eu coloquei o meu entry, então vou ajustar o meu x. 
 btnbuscar = Button(janela, text="Buscar", command=buscar, width=10, height=1)

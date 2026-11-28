@@ -5,7 +5,7 @@ def criar_banco():
   cursor = conexao.cursor()
 
   sql_criar_tabela = """
-      CREATE TABLE IF NOT EXISTS USUARIOS(
+      CREATE TABLE IF NOT EXISTS PACIENTES(
           id integer primary key autoincrement,
           nomecompleto text not null,
           datanascimento date not null,
