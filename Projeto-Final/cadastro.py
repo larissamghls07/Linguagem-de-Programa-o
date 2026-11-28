@@ -78,15 +78,6 @@ cpf = StringVar(janela)
 txtcpf = Entry(janela, textvariable=cpf, width=15)
 txtcpf.grid(row=5, column=0, stick="w", padx=(10, 5), ipady=4)
 
-'''
-lblmarca = Label(janela, bg='#65A8E1', text="Marca:").place(x=30, y=150)
-marcas = ("Samsung", "LG", "Philco", "Brastemp", "Arno")
-marca = StringVar(janela)
-cbomarca = OptionMenu(janela, marca, *marcas)
-cbomarca.place(x=30, y=175)
-
-
-'''
 lblconveniomedico = Label(janela, bg='#C140DB', text="Convênio médico:")
 lblconveniomedico.grid(row=4, column=1, stick="nsw", padx=(10, 5), pady=(10, 5))
 conveniomedicos = ("Particular", "Unimed", "Bradesco Saúde", "Amil", "SulAmérica", "Hapvida", "NotreDame Intermédica", "Porto Seguro Saúde")
@@ -94,6 +85,12 @@ conveniomedico = StringVar(janela)
 conveniomedico.set(conveniomedicos[0]) 
 cboconveniomedico = OptionMenu(janela, conveniomedico, *conveniomedicos)
 cboconveniomedico.grid(row=5, column=1, stick="w", padx=(10, 5), ipady=4)
+
+lbltelefone = Label(janela, bg='#C140DB', text="Telefone para contato:")
+lbltelefone.grid(row=6, column=0, stick="nsw", padx=(10, 5), pady=(10, 5))
+telefone = StringVar(janela)
+txttelefone = Entry(janela, textvariable=telefone, width=33)
+txttelefone.grid(row=7, column=0, stick="w", columnspan=2, padx=(10, 5), ipady=4)
 
 janela.mainloop()
 
