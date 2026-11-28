@@ -52,17 +52,17 @@ janela.geometry(f"{largura}x{altura}+{posicaox}+{posicaoy}")
 lblid = Label(janela, bg='#C140DB', text="ID do usuário:")
 lblid.grid(row=0, column=0, stick="nsw", padx=(10, 5), pady=(10, 5))
 id_usuario = StringVar(janela)
-txtid_usuario = Entry(janela, textvariable=id_usuario, width=15)
+txtid_usuario = Entry(janela, textvariable=id_usuario, width=22)
 txtid_usuario.grid(row=1, column=0, stick="nsw", padx=(10, 5))
 
 #Vou criar um botão para buscar o respecitivo id, vou criar ele ao lado de onde eu coloquei o meu entry, então vou ajustar o meu x. 
 btnbuscar = Button(janela, text="Buscar", command=buscar, width=10, height=1)
-btnbuscar.grid(row=1, column=1, stick="nsw")
+btnbuscar.grid(row=1, column=1, stick="nsw", padx=(10, 5))
 
 lblnomecompleto = Label(janela, bg='#C140DB', text="Nome completo:")
 lblnomecompleto.grid(row=2, column=0, stick="nsw", padx=(10, 5), pady=(10, 5))
 nomecompleto = StringVar(janela)
-txtnomecompleto = Entry(janela, textvariable=nomecompleto, width=15)
+txtnomecompleto = Entry(janela, textvariable=nomecompleto, width=22)
 txtnomecompleto.grid(row=3, column=0, stick="w", padx=(10, 5), ipady=4)
 #adicionar o ipad é pra tentar aumentar o tamanho do entry e deixar todos alinhados. 
 
@@ -70,12 +70,12 @@ lbldatanascimento = Label(janela, bg='#C140DB', text="Data de nascimento:")
 lbldatanascimento.grid(row=2, column=1, stick="nsw", padx=(10, 5), pady=(10, 5))
 datanascimento = StringVar(janela)
 txtdatanascimento = DateEntry(janela,width=12, background='darkblue', foreground='white', borderwidth=2, date_pattern='dd/mm/yyyy', locale='pt_BR')
-txtdatanascimento.grid(row=3, column=1, stick="w", padx=(10, 5), ipady=4)  
+txtdatanascimento.grid(row=3, column=1, stick="nsw", padx=(10, 5), ipady=4)  
 
 lblcpf = Label(janela, bg='#C140DB', text="CPF:")
 lblcpf.grid(row=4, column=0, stick="nsw", padx=(10, 5), pady=(10, 5))
 cpf = StringVar(janela)
-txtcpf = Entry(janela, textvariable=cpf, width=15)
+txtcpf = Entry(janela, textvariable=cpf, width=22)
 txtcpf.grid(row=5, column=0, stick="w", padx=(10, 5), ipady=4)
 
 lblconveniomedico = Label(janela, bg='#C140DB', text="Convênio médico:")
@@ -84,19 +84,28 @@ conveniomedicos = ("Particular", "Unimed", "Bradesco Saúde", "Amil", "SulAméri
 conveniomedico = StringVar(janela)
 conveniomedico.set(conveniomedicos[0]) 
 cboconveniomedico = OptionMenu(janela, conveniomedico, *conveniomedicos)
-cboconveniomedico.grid(row=5, column=1, stick="w", padx=(10, 5), ipady=4)
+cboconveniomedico.grid(row=5, column=1, stick="nsw", padx=(10, 5), ipady=4)
 
 lbltelefone = Label(janela, bg='#C140DB', text="Telefone para contato:")
-lbltelefone.grid(row=6, column=0, stick="nsw", padx=(10, 5), pady=(10, 5))
+lbltelefone.grid(row=6, column=0, columnspan=2, stick="nsw", padx=(10, 5), pady=(10, 5))
 telefone = StringVar(janela)
-txttelefone = Entry(janela, textvariable=telefone, width=33)
-txttelefone.grid(row=7, column=0, stick="w", columnspan=2, padx=(10, 5), ipady=4)
+txttelefone = Entry(janela, textvariable=telefone, width=22)
+txttelefone.grid(row=7, column=0, stick="w", padx=(10, 5), ipady=4)
 
 lblalergias = Label(janela, bg='#C140DB', text='Alergias ou observações importantes:')
-lblalergias.grid(row=8, column=0, stick="nsw", padx=(10, 5), pady=(10, 5))
+lblalergias.grid(row=8, column=0, columnspan=2, stick="nsw", padx=(10, 5), pady=(10, 5))
 alergias = StringVar(janela)
-txtalergias = Text(janela, width=33, height=4, wrap=WORD, font=("Times New Roman", 10))
+txtalergias = Text(janela, width=22, height=4, wrap=WORD, font=("Times New Roman", 10))
 txtalergias.grid(row=9, column=0, stick="ew", columnspan=2, padx=(10, 10), ipady=4)
+
+btnsalvarpaciente = Button(janela, text="Salvar paciente", command=salvar, width=13, height=1)
+btnsalvarpaciente.grid(row=10, column=0, stick="nsw", padx=(10, 5), pady=(10, 5))
+
+btnlimpar = Button(janela, text="Limpar", command=limpa, width=12, height=1)
+btnlimpar.grid(row=10, column=1, stick="nsw", padx=(10, 5), pady=(10, 5))
+
+btncancelar = Button(janela, text="Cancelar", command=cancelar, width=12, height=1)
+btncancelar.grid(row=10, column=2, stick="nsw", padx=(10, 5), pady=(10, 5))
 
 
 janela.mainloop()
