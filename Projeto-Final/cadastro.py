@@ -6,26 +6,14 @@ from tkcalendar import DateEntry
 
 #funções do sistema
 
-def habilita():
-    pass
-
-def desabilita():
-    pass    
-
 def limpa():
     pass    
-
-def novo():
-    pass
 
 def cancelar():
     pass
 
 def salvar():
     pass
-
-def excluir():
-    pass    
 
 def buscar():
     pass    
