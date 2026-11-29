@@ -53,7 +53,7 @@ Aplicação desktop desenvolvida em Python com interface gráfica (`Tkinter`) e 
    ```bash
    python3 cadastro.py
 
-##Como executar com Docker (Linux / X11) 
+## Como executar com Docker (Linux / X11) 
 
 1. Gere o banco de dados inicial na raíz do projeto (caso ainda não exista), se não criar pode gerar um conflito depois. 
    ```bash
