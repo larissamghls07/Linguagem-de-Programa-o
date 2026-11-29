@@ -17,5 +17,34 @@ A disciplina é uma **continuação direta de Algoritmos e Python**, avançando 
 
 ---
 
+# Sistema de Cadastro de Pacientes (CRUD)
+
+Aplicação desktop desenvolvida em Python com interface gráfica (`Tkinter`) e banco de dados relacional (`SQLite`), estruturada no padrão arquitetural **DAO (Data Access Object)** para realizar as operações completas de **CRUD** (Create, Read, Update e Delete) de registros de pacientes.
+
+## Funcionalidades (CRUD)
+
+* **Create (Incluir):** Cadastro de novos pacientes com validação de campos obrigatórios e armazenamento de ID, nome completo, data de nascimento, CPF, convênio médico, telefone e alergias/observações.
+* **Read (Consultar):** Busca de pacientes cadastrados pelo ID, preenchendo automaticamente o formulário na interface para visualização ou edição.
+* **Update (Atualizar):** Edição de dados de pacientes já existentes no banco a partir de uma consulta prévia.
+* **Delete (Excluir):** Remoção de registros de pacientes da base de dados pelo ID.
+
+## Tecnologias e Estrutura do Projeto
+
+* **Linguagem:** Python 3
+* **Interface Gráfica:** `tkinter` e `tkcalendar` (`DateEntry`)
+* **Banco de Dados:** SQLite (`sqlite3`)
+* **Arquitetura:**
+  * `cria_base.py` — Script responsável pela criação do banco de dados (`cadastro.db`) e da tabela `PACIENTES`.
+  * `paciente.py` — Classe modelo (`Paciente`) com encapsulamento e métodos *getters* e *setters*.
+  * `paciente_dao.py` — Camada de acesso a dados (`PacienteDAO`) isolando as instruções SQL (`INSERT`, `SELECT`, `UPDATE`, `DELETE`) com consultas parametrizadas.
+  * `cadastro.py` — Interface gráfica principal e controle de fluxo da aplicação.
+
+## Como Executar
+
+1. Instale a dependência do calendário (caso ainda não tenha):
+   ```bash
+   pip install tkcalendar
+
+---
 ## ✒️ Autora
 Desenvolvido por **Larissa Magalhães de Azevedo**.
