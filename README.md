@@ -45,6 +45,15 @@ Aplicação desktop desenvolvida em Python com interface gráfica (`Tkinter`) e 
    ```bash
    pip install tkcalendar
 
+2. Gere o banco de dados inicial:
+   ```bash
+   python3 cria_base.py
+
+3. Inicie a aplicação:
+   ```bash
+   python3 cadastro.py
+
+
 ---
 ## ✒️ Autora
 Desenvolvido por **Larissa Magalhães de Azevedo**.
