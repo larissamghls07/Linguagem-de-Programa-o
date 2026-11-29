@@ -3,6 +3,7 @@ from tkinter import messagebox, simpledialog
 from tkcalendar import DateEntry
 from paciente import Paciente 
 from paciente_dao import PacienteDAO
+from datetime import datetime, date
 
 new = True
 paciente1 = Paciente() #esse é o meu objeto paciente, que vai receber os dados do paciente que eu quero salvar no banco de dados.
@@ -34,6 +35,7 @@ def limpa():
     telefone.set("")
     conveniomedico.set("Particular")
     txtalergias.delete("1.0", END)
+    btnbuscar.config(state='normal')
     new = True  
 
 def cancelar():
@@ -43,6 +45,7 @@ def cancelar():
     new = True
 
 def salvar():
+    global new
     if id_paciente.get() == "":
         messagebox.showinfo("Atenção!", "Por favor, insira o ID do paciente, o campo é obrigatório.")
         txtid_paciente.focus()
@@ -64,7 +67,7 @@ def salvar():
     else: #os comandos que serão dados no banco de dados 
         paciente1.set_id(id_paciente.get())
         paciente1.set_nomecompleto(nomecompleto.get())
-        paciente1.set_datanascimento(txtdatanascimento.get_date())
+        paciente1.set_datanascimento(txtdatanascimento.get())
         paciente1.set_cpf(cpf.get())
         paciente1.set_conveniomedico(conveniomedico.get())
         paciente1.set_telefone(telefone.get())
@@ -95,7 +98,16 @@ def buscar():
         resultado = pacientedao.consultar_paciente(id_paciente.get())
         if resultado:
             nomecompleto.set(resultado.get_nomecompleto())
-            txtdatanascimento.set_date(resultado.get_datanascimento())
+            '''converter o valor salvo no banco caso venha como date ou string no formato dd/mm/aaaaantes de chamar o set_date'''
+            data_banco = resultado.get_datanascimento()
+            if isinstance(data_banco, date) and not isinstance(data_banco, datetime):
+                txtdatanascimento.set_date(data_banco)
+            elif isinstance(data_banco, str):
+                try:
+                    txtdatanascimento.set_date(datetime.strptime(data_banco,"%d/%m/%Y").date())
+                except ValueError:
+                    txtdatanascimento.set_date(datetime.strptime(data_banco, "%Y-%m-%d").date())
+
             cpf.set(resultado.get_cpf())
             conveniomedico.set(resultado.get_conveniomedico())
             telefone.set(resultado.get_telefone())

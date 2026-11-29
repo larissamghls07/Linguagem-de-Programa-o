@@ -6,7 +6,7 @@ def criar_banco():
 
   sql_criar_tabela = """
       CREATE TABLE IF NOT EXISTS PACIENTES(
-          id integer primary key autoincrement,
+          id integer primary key,
           nomecompleto text not null,
           datanascimento date not null,
           cpf text unique not null,

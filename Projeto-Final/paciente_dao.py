@@ -70,7 +70,7 @@ class PacienteDAO:
                 paciente.set_cpf(resultado[3])
                 paciente.set_conveniomedico(resultado[4]) 
                 paciente.set_telefone(resultado[5])
-                paciente.set_alergias(resultado[6]) 
+                paciente.set_alergias(resultado[6])
                 return paciente
             return False
         except sqlite3.Error as erro:
@@ -90,11 +90,14 @@ class PacienteDAO:
             paciente.get_cpf(),
             paciente.get_conveniomedico(),
             paciente.get_telefone(),
-            paciente.get_alergias()
+            paciente.get_alergias(),
+            paciente.get_id()
         )
         try:
             cursor.execute(string_sql, valores)
             conexao.commit()
+            if cursor.rowcount == 0:
+                return False
             return True
         except sqlite3.Error as erro:
             print(f"Erro ao tentar atualizar o paciente: {erro}")
