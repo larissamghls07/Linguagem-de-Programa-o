@@ -53,6 +53,26 @@ Aplicação desktop desenvolvida em Python com interface gráfica (`Tkinter`) e 
    ```bash
    python3 cadastro.py
 
+##Como executar com Docker (Linux / X11) 
+
+1. Gere o banco de dados inicial na raíz do projeto (caso ainda não exista), se não criar pode gerar um conflito depois. 
+   ```bash
+   python3 cria_base.py
+
+2. Contrua a imagem Docker: 
+   ```bash
+   docker build -t pacientes-crud .
+
+3. Libere o acesso local ao servidor gráfico X11 e execute o container montando o volume do cadastro.db para manter os dados salvos no host:
+   ```bash
+   xhost +local:docker
+docker run --rm \
+  -e DISPLAY=$DISPLAY \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v "$(pwd)/cadastro.db:/app/cadastro.db" \
+  pacientes-crud
+
+ 
 
 ---
 ## ✒️ Autora
